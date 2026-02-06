@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For My Love 🤍</title>
+
+<style>
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family: "Georgia", serif;
+    background: linear-gradient(135deg,#f5eee6,#f3c6c6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#5a3e36;
+  }
+  .card{
+    background:rgba(255,255,255,0.95);
+    padding:30px;
+    max-width:500px;
+    width:90%;
+    border-radius:22px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+    animation:fadeIn 2s ease;
+  }
+  h1{ font-weight:normal; }
+  p{ line-height:1.7; font-size:15px; margin:8px 0; }
+
+  input{
+    padding:10px;
+    width:80%;
+    border-radius:10px;
+    border:1px solid #d8b4a0;
+    outline:none;
+    margin-top:10px;
+  }
+  button{
+    margin-top:15px;
+    padding:10px 25px;
+    border:none;
+    border-radius:20px;
+    background:#e8b4b8;
+    color:#fff;
+    cursor:pointer;
+  }
+
+  #countdown{
+    margin-top:15px;
+    font-size:16px;
+  }
+
+  /* 💖 Heart Music Button */
+  #musicHeart{
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    border:none;
+    background:#f3c6c6;
+    color:#fff;
+    font-size:24px;
+    cursor:pointer;
+    box-shadow:0 8px 18px rgba(0,0,0,0.12);
+    transition:.3s;
+    animation:float 3s ease-in-out infinite;
+  }
+  #musicHeart:hover{
+    background:#e8b4b8;
+    transform:translateY(-2px);
+  }
+
+  @keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-4px); }
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(15px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  #content{ display:none; }
+
+  /* 🌸 Creative Background */
+  #creativeBG{
+    width:100%;
+    height:180px;
+    border-radius:15px;
+    background: url('https://images.unsplash.com/photo-1520975922297-7de1b47b7e60?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
+    margin:20px 0;
+    filter: brightness(0.85) blur(0.8px);
+  }
+
+  /* 💌 Animated message */
+  #messageEN span, #messageAR span {
+    opacity: 0;
+    display: block;
+    transform: translateY(10px);
+    animation: slideFade 0.8s forwards;
+  }
+  #messageEN span:nth-child(1){ animation-delay: 0.3s; }
+  #messageEN span:nth-child(2){ animation-delay: 1s; }
+  #messageEN span:nth-child(3){ animation-delay: 1.7s; }
+  #messageEN span:nth-child(4){ animation-delay: 2.4s; }
+  #messageEN span:nth-child(5){ animation-delay: 3.1s; }
+  #messageEN span:nth-child(6){ animation-delay: 3.8s; }
+
+  #messageAR span:nth-child(1){ animation-delay: 0.3s; }
+  #messageAR span:nth-child(2){ animation-delay: 1s; }
+  #messageAR span:nth-child(3){ animation-delay: 1.7s; }
+  #messageAR span:nth-child(4){ animation-delay: 2.4s; }
+
+  @keyframes slideFade {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 💖 Heart Game */
+  #heartGame{ margin:20px 0; display:flex; justify-content:space-around; }
+  .heart{
+    width:70px; height:70px; border-radius:50%; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px; color:white; box-shadow:0 6px 12px rgba(0,0,0,0.15);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .heart:hover{ transform: scale(1.1); box-shadow:0 10px 20px rgba(0,0,0,0.2); }
+  #heartMessage{ margin-top:10px; font-weight:bold; }
+
+  /* 📝 To-Do List */
+  #todoSection{ margin-top:25px; text-align:left; }
+  #todoSection h2{ font-size:16px; margin-bottom:10px; }
+  #todoSection ul{ list-style: none; padding:0; }
+  #todoSection li{
+    padding:8px 0; border-bottom:1px dashed #d8b4a0;
+    font-size:14px; color:#5a3e36;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- 🔐 PASSWORD -->
+  <div id="lock">
+    <h1>🤍 Welcome My Love</h1>
+    <p>Please enter our special date</p>
+    <p>من فضلك اكتب تاريخنا المميز</p>
+    <input type="password" id="password" placeholder="••••••••">
+    <br>
+    <button onclick="unlock()">Enter</button>
+  </div>
+
+  <!-- 💌 CONTENT -->
+  <div id="content">
+    <h1>For My Husband 🤍</h1>
+
+    <!-- ✏️ Messages -->
+    <p id="messageEN">
+      <span>I'm serious, I really love you so much.</span>
+      <span>You are the first of everything that happened to me in life…</span>
+      <span>Being with you feels like seeing the world for the first time.</span>
+      <span>Even when we fight sometimes, my love for you never fades.</span>
+      <span>You make every moment brighter and happier.</span>
+      <span>I love you ❤️</span>
+    </p>
+    <p id="messageAR">
+      <span>أنا بجد مش عارفة أقولك ايه بس أنا بجد بحبك اوى.</span>
+      <span>انت اول كل حاجة حصلتلى فى حياتي، شوفت الدنيا معاك.</span>
+      <span>عارفه اننا ساعات بنزعل، بس حبك عمره ما قل.</span>
+      <span>وجودك معايا بيفرق في كل حاجة، وبحبك من قلبي ❤️</span>
+    </p>
+
+    <!-- 🌸 Creative Background -->
+    <div id="creativeBG"></div>
+
+    <!-- 💖 MUSIC HEART -->
+    <div style="margin:20px 0;">
+      <button id="musicHeart" onclick="toggleMusic()">🤍</button>
+      <div id="player"></div>
+    </div>
+
+    <!-- ⏳ COUNTDOWN -->
+    <div id="countdown"></div>
+
+    <!-- 🎮 Heart Game -->
+    <div>
+      <p style="font-weight:bold;">إيه أكتر لون أنا بحبه؟</p>
+      <div id="heartGame">
+        <div class="heart" style="background:#800020;" onclick="heartClick('nabi')">💖</div>
+        <div class="heart" style="background:black;" onclick="heartClick('black')">💖</div>
+        <div class="heart" style="background:#f3c6c6;" onclick="heartClick('pink')">💖</div>
+      </div>
+      <div id="heartMessage"></div>
+    </div>
+
+    <!-- 📝 To-Do List -->
+    <div id="todoSection">
+      <h2>حاجات نفسي نعملها مع بعض:</h2>
+      <ul>
+        <li>___________</li>
+        <li>___________</li>
+        <li>___________</li>
+        <li>___________</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function unlock(){
+    if(document.getElementById("password").value === "8/3/2025"){
+      document.getElementById("lock").style.display="none";
+      document.getElementById("content").style.display="block";
+      startCountdown();
+    } else { alert("Wrong password 🤍"); }
+  }
+
+  function startCountdown(){
+    const targetDate = new Date("2025-03-08T00:00:00").getTime();
+    setInterval(()=>{
+      const now = new Date().getTime();
+      const d = targetDate - now;
+      if(d<=0){
+        document.getElementById("countdown").innerHTML="🤍 Our Special Day 🤍";
+        return;
+      }
+      const days = Math.floor(d/(1000*60*60*24));
+      const h = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+      const m = Math.floor((d%(1000*60*60))/(1000*60));
+      const s = Math.floor((d%(1000*60))/1000);
+      document.getElementById("countdown").innerHTML = `⏳ ${days} Days • ${h} H • ${m} M • ${s} S`;
+    },1000);
+  }
+
+  /* 🎵 YouTube Music */
+  let player, isPlaying=false;
+  function onYouTubeIframeAPIReady(){
+    player = new YT.Player('player',{
+      height:'0', width:'0',
+      videoId:'g3YyxsUBgmw',
+      playerVars:{ loop:1, playlist:'g3YyxsUBgmw' }
+    });
+  }
+  function toggleMusic(){
+    const heart=document.getElementById("musicHeart");
+    if(!player) return;
+    if(isPlaying){ player.pauseVideo(); heart.textContent="🤍"; }
+    else{ player.playVideo(); heart.textContent="💖"; }
+    isPlaying=!isPlaying;
+  }
+  const tag=document.createElement('script');
+  tag.src="https://www.youtube.com/iframe_api";
+  document.body.appendChild(tag);
+
+  /* 🎮 Heart Game */
+  function heartClick(color){
+    const msg = document.getElementById("heartMessage");
+    if(color==='nabi'){
+      msg.innerHTML='المَحَبَّةُ لا تَزُولُ أَبَدًا. – 1 كورنثوس 13:8';
+    } else{
+      msg.innerHTML='💖 جرب القلب الصح!';
+    }
+  }
+</script>
+
+</body>
+</html>
